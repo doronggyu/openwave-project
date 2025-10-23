@@ -1,0 +1,89 @@
+# ========================================
+# 📦 기본 설정 (Eclipse / IntelliJ / VSCode)
+# ========================================
+# IDE / 환경설정 파일
+.metadata/
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+.vscode/
+
+# ========================================
+# 🧱 빌드 결과물 (컴파일/패키징 산출물)
+# ========================================
+target/
+build/
+bin/
+out/
+
+# ========================================
+# ⚙️ 시스템 / 캐시 / 로그
+# ========================================
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.lock
+*.pid
+.DS_Store
+Thumbs.db
+
+# ========================================
+# 🔒 환경 파일 / 보안 관련
+# ========================================
+*.env
+*.env.local
+*.properties.local
+application-*.yml
+application-*.yaml
+application-*.properties
+!application.properties  # 기본 설정만 예외로 포함
+
+# ========================================
+# 💻 OS / Tool별 자동 생성
+# ========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Desktop.ini
+ehthumbs.db
+ehthumbs_vista.db
+
+# Linux
+*~
+
+# ========================================
+# 🧰 언어별 (Java / Spring Boot)
+# ========================================
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# ========================================
+# ⚗️ 기타 도구
+# ========================================
+.gradle/
+.mvn/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================================
+# ✨ 개인 설정 (선택적으로 추가)
+# ========================================
+/logs/
+/tmp/
+/test-output/
+/coverage/
+/.idea_modules/
+/dist/
