@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="'OpenWave - 메인'"></title>
+
+  <link rel="stylesheet" th:href="@{/css/common.css}">
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+  <script defer th:src="@{/js/common.js}"></script>
+  <script defer th:src="@{/js/main.js}"></script>
+</head>
+<body>
+  <div th:insert="fragments/header :: header"></div>
+
+  <main id="main" class="container">
+    <section class="main-hero center">
+      <h1 class="main-title" th:text="'OpenWave'"></h1>
+      <p class="main-subtitle" th:text="'스타트업과 투자자를 연결하는 플랫폼'"></p>
+    </section>
+
+    <section class="main-buttons grid" aria-label="빠른 이동">
+      <a id="signupBtn" class="btn-primary main-button" th:href="@{/member/signup}" th:text="'회원가입'"></a>
+      <a id="loginBtn" class="btn-outline main-button" th:href="@{/member/login}" th:text="'로그인'"></a>
+      <a id="startupBtn" class="btn-outline main-button" th:href="@{/startup/list}" th:text="'스타트업'"></a>
+      <a id="investorBtn" class="btn-outline main-button" th:href="@{/investor/list}" th:text="'투자사'"></a>
+      <a id="noticeBtn" class="btn-outline main-button" th:href="@{/notice}" th:text="'공지사항'"></a>
+    </section>
+  </main>
+
+  <div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>
+

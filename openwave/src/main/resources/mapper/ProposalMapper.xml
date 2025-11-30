@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.openwave.mapper.ProposalMapper">
+
+    <insert id="insertProposal"
+            parameterType="com.openwave.vo.ProposalVO"
+            useGeneratedKeys="true"
+            keyProperty="proposalId">
+
+        INSERT INTO proposal (
+            sender_company_id,
+            receiver_company_id,
+            title,
+            content,
+            file_id,
+            created_at
+        )
+        VALUES (
+            #{senderCompanyId},
+            #{receiverCompanyId},
+            #{title},
+            #{content},
+            #{fileId},
+            NOW()
+        )
+    </insert>
+
+    <select id="findById" resultType="com.openwave.vo.ProposalVO">
+        SELECT 
+            proposal_id AS proposalId,
+            sender_company_id AS senderCompanyId,
+            receiver_company_id AS receiverCompanyId,
+            title,
+            content,
+            file_id AS fileId,
+            created_at AS createdAt
+        FROM proposal
+        WHERE proposal_id = #{proposalId}
+    </select>
+
+	<select id="findProposalList" resultType="com.openwave.dto.proposal.ProposalListItemDTO">
+	    SELECT
+	        p.proposal_id,
+	        p.title,
+	        sc.company_name AS senderCompanyName,
+	        rc.company_name AS receiverCompanyName,
+	        DATE_FORMAT(p.created_at, '%Y-%m-%d') AS createdAt,
+	        LEFT(p.content, 100) AS contentPreview
+	    FROM proposal p
+	    JOIN company sc ON sc.company_id = p.sender_company_id
+	    JOIN company rc ON rc.company_id = p.receiver_company_id
+	    WHERE p.sender_company_id = #{myCompanyId}
+	       OR p.receiver_company_id = #{myCompanyId}
+	    ORDER BY p.created_at DESC
+	</select>
+</mapper>

@@ -1,0 +1,36 @@
+/* Main page styles (.main- prefix) */
+
+.main-hero {
+  padding: 48px 0 24px;
+}
+.main-title {
+  font-size: 2rem;
+  margin: 0 0 8px;
+}
+.main-subtitle {
+  color: #475569; /* slate-600 */
+  margin: 0;
+}
+
+.main-buttons {
+  margin: 24px 0 40px;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+}
+
+.main-button {
+  padding: 14px 16px;
+  min-height: 44px;
+}
+.main-button:hover {
+  /* Emphasize with primary color accents */
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) inset;
+}
+
+@media (max-width: 900px) {
+  .main-buttons { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .main-buttons { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+}
+

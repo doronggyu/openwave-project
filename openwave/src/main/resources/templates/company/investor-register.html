@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 투자사 등록</title>
+
+    <div th:replace="~{fragments/head :: head}"></div>
+
+    <link rel="stylesheet" th:href="@{/css/investor-register.css}">
+    <script defer th:src="@{/js/investor-register.js}"></script>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container register-container">
+
+    <h1 class="page-title">투자사 등록</h1>
+
+    <form id="investorRegisterForm" enctype="multipart/form-data">
+
+        <!-- 회사 기본 정보 유지 -->
+        <section class="card">
+            <h2>회사 기본 정보</h2>
+
+            <div class="form-row">
+                <label>회사명</label>
+                <input type="text" name="companyName" required>
+            </div>
+
+            <div class="form-row">
+                <label>홈페이지</label>
+                <input type="url" name="homepage">
+            </div>
+
+            <div class="form-row">
+                <label>한 줄 소개</label>
+                <input type="text" name="shortIntro" required>
+            </div>
+
+            <div class="form-row">
+                <label>상세 설명</label>
+                <textarea name="description" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <label>지역</label>
+                <input type="text" name="region" placeholder="예: 서울, 경기 성남시" required>
+            </div>
+
+            <div class="form-row">
+                <label>사업자 등록번호</label>
+                <input type="text" name="businessNumber">
+            </div>
+
+            <div class="form-row">
+                <label>설립일</label>
+                <input type="date" name="establishedAt">
+            </div>
+
+            <div class="form-row">
+                <label>로고 이미지</label>
+                <input type="file" name="logoFile" accept="image/*" required>
+            </div>
+
+            <div class="form-row">
+                <label>대표 이미지</label>
+                <input type="file" name="coverFile" accept="image/*" required>
+            </div>
+        </section>
+
+        <!-- 투자사 정보 -->
+        <section class="card">
+            <h2>투자사 정보</h2>
+
+            <div class="form-row">
+                <label>규모</label>
+                <select name="scale" required>
+                    <option disabled selected>선택</option>
+                    <option>VC</option>
+                    <option>엔젤 투자자</option>
+                    <option>기관 투자자</option>
+                    <option>시드 펀드</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 태그 트리 -->
+        <section class="card">
+            <h2>태그 선택</h2>
+
+            <!-- JS로 렌더링할 영역 -->
+            <div id="tagTree"></div>
+        </section>
+
+        <button type="submit" class="btn-primary submit-btn">등록하기</button>
+
+    </form>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

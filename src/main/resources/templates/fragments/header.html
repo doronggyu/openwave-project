@@ -1,0 +1,30 @@
+<header th:fragment="header">
+  <div class="container header-container">
+    <a class="header-logo" th:href="@{/openwave}" th:text="'OpenWave'"></a>
+
+    <button id="menuToggle" class="header-menu-toggle" type="button" aria-label="Toggle navigation" onclick="toggleMenu()">
+      ☰
+    </button>
+
+    <nav class="header-nav" aria-label="Primary">
+      <ul class="header-menu">
+        <li><a th:href="@{/openwave}" th:text="'Home'"></a></li>
+        <li><a th:href="@{/startup/list}" th:text="'Startups'"></a></li>
+        <li><a th:href="@{/investor/list}" th:text="'Investors'"></a></li>
+        <li><a th:href="@{/notice}" th:text="'Notice'"></a></li>
+      </ul>
+    </nav>
+
+    <div class="header-auth">
+      <div th:if="${session.loginMember == null}">
+        <a class="btn-outline" th:href="@{/member/login}" th:text="'Login'"></a>
+        <a class="btn-primary" th:href="@{/member/signup}" th:text="'Signup'"></a>
+      </div>
+      <div th:if="${session.loginMember != null}">
+        <a class="btn-outline" th:href="@{/member/mypage}" th:text="'Mypage'"></a>
+        <a class="btn-primary" th:href="@{/member/logout}" th:text="'Logout'"></a>
+      </div>
+    </div>
+  </div>
+</header>
+

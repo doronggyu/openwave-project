@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.openwave.mapper.FileMapper">
+
+	<select id="findById" resultType="com.openwave.dto.file.FileDTO">
+	    SELECT 
+	        file_id AS fileId,
+	        original_name AS originalName,
+	        saved_name AS savedName,
+	        mime_type AS mimeType,
+	        size,
+	        uploaded_at AS uploadedAt
+	    FROM file
+	    WHERE file_id = #{fileId}
+	</select>
+	
+    <insert id="insertFile"
+            parameterType="com.openwave.dto.file.FileDTO"
+            useGeneratedKeys="true"
+            keyProperty="fileId">
+
+        INSERT INTO file (
+            original_name,
+            saved_name,
+            mime_type,
+            size,
+            uploaded_at
+        )
+        VALUES (
+            #{originalName},
+            #{savedName},
+            #{mimeType},
+            #{size},
+            NOW()
+        )
+    </insert>
+
+
+</mapper>

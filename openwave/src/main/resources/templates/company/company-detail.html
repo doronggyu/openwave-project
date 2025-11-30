@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 기업 상세페이지</title>
+
+    <!-- 공통 head (반드시 head 내부) -->
+    <div th:replace="~{fragments/head :: head}"></div>
+
+    <link rel="stylesheet" th:href="@{/css/company-detail.css}">
+    <script defer th:src="@{/js/company-detail.js}"></script>
+</head>
+
+<body>
+
+    <!-- 헤더 -->
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main id="company-detail-container" class="container">
+
+        <!-- ------------------------------------------------------------------- -->
+        <!-- 1. 공통 헤더 (대표 이미지, 로고, 이름, 홈페이지, 한줄소개)        -->
+        <!-- ------------------------------------------------------------------- -->
+        <section id="company-header" class="card">
+            <div class="header-img-box">
+                <img id="cover-file" alt="대표 이미지">
+            </div>
+
+            <div class="header-info">
+                <img id="logo-file" class="company-logo" alt="로고">
+                <h1 id="company-name"></h1>
+                <a id="homepage" target="_blank" class="homepage-link"></a>
+                <p id="short-intro" class="short-desc"></p>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------------- -->
+        <!-- 2. 공통 기본 정보                                                   -->
+        <!-- ------------------------------------------------------------------- -->
+        <section id="company-common-info" class="card">
+            <h2 class="section-title">회사 정보</h2>
+
+            <div class="info-row">
+                <span class="label">지역</span>
+                <span id="region"></span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">설립일</span>
+                <span id="established-at"></span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">회사 설명</span>
+                <p id="description"></p>
+            </div>
+
+            <div class="info-row">
+                <span class="label">투자 내역</span>
+                <div id="investment-list"></div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------------- -->
+        <!-- 3. 스타트업 전용 정보                                              -->
+        <!-- ------------------------------------------------------------------- -->
+        <section id="startup-section" class="card" style="display:none">
+            <h2 class="section-title">스타트업 정보</h2>
+
+            <div class="info-row">
+                <span class="label">비즈니스 분야</span>
+                <div id="startup-business-fields" class="tag-list"></div>
+            </div>
+
+            <div class="info-row">
+                <span class="label">사용 기술</span>
+                <div id="startup-tech-stack" class="tag-list"></div>
+            </div>
+
+            <div class="info-row">
+                <span class="label">투자 단계</span>
+                <span id="startup-invest-stage"></span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">희망 투자금액</span>
+                <span id="startup-hope-amount"></span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">IR 자료</span>
+                <div id="startup-ir-box">
+                    <a id="startup-ir-file" class="download-link" target="_blank">IR 자료 다운로드</a>
+                    <button id="btn-request-ir" class="small-btn">IR 자료 요청하기</button>
+                </div>
+            </div>
+
+            <div class="info-row">
+                <span class="label">서비스 목록</span>
+                <div id="startup-services"></div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------------- -->
+        <!-- 4. 투자사 전용 정보                                                -->
+        <!-- ------------------------------------------------------------------- -->
+        <section id="investor-section" class="card" style="display:none">
+            <h2 class="section-title">투자사 정보</h2>
+
+            <div class="info-row">
+                <span class="label">선호 비즈니스 분야</span>
+                <div id="investor-prefer-fields" class="tag-list"></div>
+            </div>
+
+            <div class="info-row">
+                <span class="label">선호 투자 단계</span>
+                <span id="investor-prefer-stage"></span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">규모</span>
+                <span id="investor-scale"></span>
+            </div>
+        </section>
+
+        <!-- ------------------------------------------------------------------- -->
+        <!-- 5. 제안 작성 버튼                                                   -->
+        <!-- ------------------------------------------------------------------- -->
+        <section class="proposal-bottom">
+            <button id="proposalBtn" class="btn proposal-btn">
+                제안 보내기
+            </button>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

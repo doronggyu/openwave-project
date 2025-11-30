@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<!-- 공통 head -->
+<div th:replace="fragments/head :: head"></div>
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 마이페이지</title>
+
+    <link rel="stylesheet" th:href="@{/css/mypage.css}">
+    <script defer th:src="@{/js/mypage.js}"></script>
+</head>
+
+<body>
+
+    <!-- 헤더 -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <main id="mypage-container" class="container">
+
+        <!-- ------------------------- -->
+        <!-- 1. 개인정보 -->
+        <!-- ------------------------- -->
+        <section class="mypage-section card">
+            <h2 class="section-title">내 정보</h2>
+
+            <div id="memberInfo" class="info-box">
+                <p><strong>아이디:</strong> <span id="member-username"></span></p>
+                <p><strong>이름:</strong> <span id="member-name"></span></p>
+                <p><strong>이메일:</strong> <span id="member-email"></span></p>
+                <p><strong>전화번호:</strong> <span id="member-phone"></span></p>
+                <p><strong>역할:</strong> <span id="member-role"></span></p>
+                <p><strong>가입일:</strong> <span id="member-createdAt"></span></p>
+            </div>
+
+            <button id="memberEditBtn" class="btn-primary">정보 수정하기</button>
+        </section>
+
+        <!-- ------------------------- -->
+        <!-- 2. 회사 요약 정보 -->
+        <!-- ------------------------- -->
+        <section id="companyInfoSection" class="mypage-section card">
+            <h2 class="section-title">회사 정보</h2>
+
+            <div id="companyInfo" class="info-box">
+                <p><strong>회사명:</strong> <span id="company-name"></span></p>
+                <p><strong>홈페이지:</strong> <a id="company-homepage" href="#" target="_blank"></a></p>
+                <p><strong>설명:</strong> <span id="company-shortIntro"></span></p>
+                <p><strong>종류:</strong> <span id="company-type"></span></p>
+                <p><strong>지역:</strong> <span id="company-region"></span></p>
+                <p><strong>사업자번호:</strong> <span id="company-businessNumber"></span></p>
+                <p><strong>설립일:</strong> <span id="company-establishedAt"></span></p>
+            </div>
+
+            <div class="btn-group">
+                <button id="companyDetailBtn" class="btn-secondary">상세보기</button>
+                <button id="companyEditBtn" class="btn-primary">수정하기</button>
+            </div>
+        </section>
+
+        <!-- ------------------------- -->
+        <!-- 회사가 없을 때만 표시되는 섹션 -->
+        <!-- ------------------------- -->
+        <section id="companyRegisterSection" class="mypage-section card" style="display: none;">
+            <h2 class="section-title">회사 정보가 없습니다</h2>
+            <p class="info-text">아직 회사 정보가 등록되지 않았습니다.</p>
+
+            <div class="btn-group">
+                <button id="startupRegisterBtn" class="btn-primary">스타트업 등록하기</button>
+                <button id="investorRegisterBtn" class="btn-secondary">투자사 등록하기</button>
+            </div>
+        </section>        
+
+
+        <!-- ------------------------- -->
+        <!-- 3. 제안 템플릿 -->
+        <!-- ------------------------- -->
+        <template id="proposalItemTemplate">
+            <div class="slide-item">
+                <div class="slide-header">
+                    <div class="item-row">
+                        <strong class="title"></strong>
+                        <span class="date"></span>
+                    </div>
+                    <div class="item-sub summary"></div>
+                </div>
+                <div class="slide-body">
+                    <p class="content"></p>
+                </div>
+            </div>
+        </template>
+
+        <section id="proposalSection" class="mypage-section card">
+            <h2 class="section-title">최근 제안</h2>
+            <div id="proposalSummary"></div>
+            <button id="proposalMoreBtn" class="btn-secondary">더보기</button>
+        </section>
+
+        <!-- ------------------------- -->
+        <!-- 4. 투자 요청 템플릿 -->
+        <!-- ------------------------- -->
+        <template id="investmentRequestTemplate">
+            <div class="slide-item">
+                <div class="slide-header">
+                    <div class="item-row">
+                        <strong class="title"></strong>
+                        <span class="date"></span>
+                    </div>
+                    <div class="item-sub summary"></div>
+                </div>
+                <div class="slide-body">
+                    <p><strong>금액:</strong> <span class="amount"></span></p>
+                    <p><strong>라운드:</strong> <span class="round"></span></p>
+                    <p class="content"></p>
+                </div>
+            </div>
+        </template>
+
+        <section id="investmentRequestSection" class="mypage-section card">
+            <h2 class="section-title">최근 투자 요청</h2>
+            <div id="investmentRequestSummary"></div>
+            <button id="investmentRequestMoreBtn" class="btn-secondary">더보기</button>
+        </section>
+
+        <!-- ------------------------- -->
+        <!-- 5. 투자 내역 템플릿 -->
+        <!-- ------------------------- -->
+        <template id="investmentItemTemplate">
+            <div class="slide-item">
+                <div class="slide-header">
+                    <div class="item-row">
+                        <strong class="title"></strong>
+                        <span class="date"></span>
+                    </div>
+                    <div class="item-sub summary"></div>
+                </div>
+                <div class="slide-body">
+                    <p><strong>투자금액:</strong> <span class="finalAmount"></span></p>
+                    <p><strong>라운드:</strong> <span class="finalRound"></span></p>
+                </div>
+            </div>
+        </template>
+
+        <section id="investmentSection" class="mypage-section card">
+            <h2 class="section-title">최근 투자 내역</h2>
+            <div id="investmentSummary"></div>
+            <button id="investmentMoreBtn" class="btn-secondary">더보기</button>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

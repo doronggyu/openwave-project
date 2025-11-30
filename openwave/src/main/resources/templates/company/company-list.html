@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<!-- 공통 head -->
+<div th:replace="fragments/head :: head"></div>
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 기업 리스트</title>
+
+    <link rel="stylesheet" th:href="@{/css/company-list.css}">
+    <script defer th:src="@{/js/company-list.js}"></script>
+</head>
+
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<main id="main-content">
+    <div class="list-header">
+        <h1 class="page-title">기업 리스트</h1>
+    </div>
+
+    <section class="filter-section">
+        <input id="searchInput"
+               type="text"
+               class="search-input"
+               placeholder="기업, 산업 또는 키워드를 입력하세요.">
+    </section>
+
+    <section id="company-list" class="company-list"></section>
+
+    <div id="pagination" class="pagination"></div>
+</main>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

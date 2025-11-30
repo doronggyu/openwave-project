@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<!-- 공통 head -->
+<div th:replace="fragments/head :: head"></div>
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 로그인</title>
+
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <script defer th:src="@{/js/login.js}"></script>
+</head>
+
+<body>
+
+    <!-- 헤더 -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <main id="login-page" class="login-page">
+
+    <h1 class="login-title">로그인</h1>
+
+        <form id="login-form" class="login-form">
+
+            <!-- 아이디 입력 -->
+            <div class="form-group" id="group-username">
+                <label for="username" class="form-label">아이디</label>
+                <input type="text" id="username" name="username" class="form-input" required>
+                <p class="input-message" id="msg-username"></p>
+            </div>
+
+            <!-- 비밀번호 입력 -->
+            <div class="form-group" id="group-password">
+                <label for="password" class="form-label">비밀번호</label>
+                <input type="password" id="password" name="password" class="form-input" required>
+                <p class="input-message" id="msg-password"></p>
+            </div>
+
+            <!-- 로그인 버튼 -->
+            <div class="form-group" id="group-submit">
+                <button type="submit" id="btn-login" class="btn-login-submit">로그인</button>
+            </div>
+
+            <!-- 하단 링크들 -->
+            <div class="login-links" id="login-links">
+                <a th:href="@{/openwave/member/find-id}" class="link-find-id">아이디 찾기</a>
+                <span class="divider">|</span>
+                <a th:href="@{/openwave/member/find-password}" class="link-find-password">비밀번호 찾기</a>
+                <span class="divider">|</span>
+                <a th:href="@{/openwave/member/signup}" class="link-signup">회원가입</a>
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- 푸터 -->
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

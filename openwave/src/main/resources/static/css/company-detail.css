@@ -1,0 +1,99 @@
+
+#company-detail-container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+#company-header {
+    display: grid;
+    grid-template-columns: minmax(220px, 32%) 1fr;
+    gap: 26px;
+    align-items: stretch;
+}
+
+.header-img-box {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #dbe7ff;
+    min-height: 220px;
+}
+
+#cover-file {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.company-logo {
+    width: 78px;
+    height: 78px;
+    border-radius: 24px;
+    border: 1px solid var(--color-border);
+    padding: 10px;
+    background: #fff;
+}
+
+#company-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.homepage-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.short-desc {
+    color: var(--color-muted);
+    line-height: 1.5;
+}
+
+#company-common-info p {
+    margin: 0;
+}
+
+#investment-list,
+#startup-services {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#startup-section,
+#investor-section {
+    animation: fadeIn 0.3s ease;
+}
+
+.download-link {
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.proposal-bottom {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.proposal-btn {
+    padding: 14px 34px;
+    font-size: 1rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

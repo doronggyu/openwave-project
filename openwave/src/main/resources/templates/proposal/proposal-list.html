@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 제안 목록</title>
+
+    <!-- 공통 head -->
+    <div th:replace="~{fragments/head :: head}"></div>
+
+    <link rel="stylesheet" th:href="@{/css/proposal-list.css}">
+    <script defer th:src="@{/js/proposal-list.js}"></script>
+</head>
+
+<body>
+
+<!-- 헤더 -->
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container">
+
+    <h1 class="page-title">전체 제안</h1>
+
+    <!-- ============================= -->
+    <!--  제안 출력 영역  -->
+    <!-- ============================= -->
+    <div id="proposalList" class="proposal-list"></div>
+
+    <!-- ============================= -->
+    <!--  템플릿  -->
+    <!-- ============================= -->
+    <template id="proposalItemTemplate">
+        <div class="slide-item">
+            <div class="slide-header">
+                <div class="item-row">
+                    <strong class="title"></strong>
+                    <span class="date"></span>
+                </div>
+                <div class="item-sub summary"></div>
+            </div>
+            <div class="slide-body">
+                <p class="content"></p>
+            </div>
+        </div>
+    </template>
+
+</main>
+
+<!-- 푸터 -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

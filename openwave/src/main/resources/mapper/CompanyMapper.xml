@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.openwave.mapper.CompanyMapper">
+
+	<select id="findCompanyList" resultType="com.openwave.dto.company.CompanyListItemDTO">
+	    SELECT 
+	        company_id AS companyId,
+	        company_name AS companyName,
+	        homepage,
+	        short_intro AS shortIntro,
+	        region,
+	        company_type AS companyType,
+	        logo_file_id AS logoFileId,
+	        cover_file_id AS coverFileId
+	    FROM company
+	    WHERE company_type = #{type}
+	    ORDER BY company_id DESC
+	    LIMIT #{size} OFFSET #{offset}
+	</select>
+	
+	<select id="countCompanyList" resultType="int">
+	    SELECT COUNT(*)
+	    FROM company
+	    WHERE company_type = #{type}
+	</select>
+
+	<select id="findMyCompany" resultType="com.openwave.dto.company.MyCompanyResponse">
+	    SELECT 
+	        company_id AS companyId,
+	        company_name AS companyName
+	    FROM company
+	    WHERE member_id = #{memberId}
+	</select>
+	
+	<select id="findCompanyNameById" resultType="String">
+	    SELECT company_name
+	    FROM company
+	    WHERE company_id = #{companyId}
+	</select>
+	
+	<select id="findMyCompanyName" resultType="com.openwave.dto.company.CompanyNameResponse">
+	    SELECT
+	        company_id AS companyId,
+	        company_name AS companyName
+	    FROM company
+	    WHERE member_id = #{memberId}
+	</select>
+
+    <!-- 1. 회사 공통 정보 -->
+    <select id="getCompany" resultType="com.openwave.dto.company.CompanyDTO">
+        SELECT
+            company_id AS companyId,
+            company_name AS companyName,
+            homepage,
+            short_intro AS shortIntro,
+            description,
+            region,
+            established_at AS establishedAt,
+            company_type AS companyType,
+            logo_file_id AS logoFileId,
+            cover_file_id AS coverFileId
+        FROM company
+        WHERE company_id = #{companyId}
+    </select>
+
+
+    <!-- 2. 스타트업 정보 -->
+    <select id="getStartup" resultType="com.openwave.dto.company.StartupDTO">
+        SELECT
+            hope_amount AS hopeAmount,
+            ir_file_id AS irFileId
+        FROM startup
+        WHERE company_id = #{companyId}
+    </select>
+
+
+    <!-- 3. 스타트업 서비스 목록 -->
+    <select id="getServices" resultType="com.openwave.dto.company.ServiceDTO">
+        SELECT
+            service_id AS serviceId,
+            service_name AS serviceName,
+            service_desc AS serviceDesc,
+            service_image_file_id AS serviceImageFileId
+        FROM service
+        WHERE startup_id = (
+            SELECT startup_id
+            FROM startup
+            WHERE company_id = #{companyId}
+        )
+        ORDER BY service_id ASC
+    </select>
+
+
+    <!-- 4. 투자사 정보 -->
+    <select id="getInvestor" resultType="com.openwave.dto.company.InvestorDTO">
+        SELECT
+            scale
+        FROM investor
+        WHERE company_id = #{companyId}
+    </select>
+
+
+    <!-- ⭐ 5. 태그 (DOMAIN) parent_id = 1 -->
+    <select id="getDomainTags" resultType="string">
+        SELECT t.tag_name
+        FROM company_tag ct
+        JOIN field_tag t ON t.tag_id = ct.tag_id
+        WHERE ct.company_id = #{companyId}
+          AND t.parent_id = 1
+    </select>
+
+    <!-- ⭐ 6. 태그 (TECH) parent_id = 2 -->
+    <select id="getTechTags" resultType="string">
+        SELECT t.tag_name
+        FROM company_tag ct
+        JOIN field_tag t ON t.tag_id = ct.tag_id
+        WHERE ct.company_id = #{companyId}
+          AND t.parent_id = 2
+    </select>
+
+    <!-- ⭐ 7. 태그 (STAGE) parent_id = 3 -->
+    <select id="getStageTags" resultType="string">
+        SELECT t.tag_name
+        FROM company_tag ct
+        JOIN field_tag t ON t.tag_id = ct.tag_id
+        WHERE ct.company_id = #{companyId}
+          AND t.parent_id = 3
+    </select>
+
+
+    <!-- 8. 투자 내역 -->
+    <select id="getInvestments" resultType="com.openwave.dto.company.InvestmentDTO">
+        SELECT
+            investment_id AS investmentId,
+            final_amount AS finalAmount,
+            final_round AS finalRound,
+            confirmed_at AS confirmedAt,
+            (SELECT company_name FROM company WHERE company_id = investor_company_id) AS investorName
+        FROM investment
+        WHERE startup_company_id = #{companyId}
+        ORDER BY confirmed_at DESC
+    </select>
+    
+    <select id="findAllTags" resultType="com.openwave.dto.company.FieldTagDTO">
+        SELECT 
+            tag_id AS tagId,
+            parent_id AS parentId,
+            tag_name AS tagName,
+            tag_level AS tagLevel,
+            sort_order AS sortOrder,
+            is_active AS isActive
+        FROM field_tag
+        WHERE is_active = 1
+        ORDER BY sort_order ASC;
+    </select>
+    
+        <insert id="insertCompany"
+            useGeneratedKeys="true"
+            keyProperty="companyId">
+        INSERT INTO company
+        (member_id, company_name, homepage, short_intro, description,
+         company_type, region, business_number, established_at,
+         logo_file_id, cover_file_id, created_at)
+        VALUES
+        (#{memberId}, #{companyName}, #{homepage}, #{shortIntro}, #{description},
+         #{companyType}, #{region}, #{businessNumber}, #{establishedAt},
+         #{logoFileId}, #{coverFileId}, NOW());
+    </insert>
+
+    <insert id="insertInvestor">
+        INSERT INTO investor (company_id, scale)
+        VALUES (#{companyId}, #{scale});
+    </insert>
+
+    <insert id="insertCompanyTag">
+        INSERT INTO company_tag (company_id, tag_id)
+        VALUES (#{companyId}, #{tagId});
+    </insert>
+</mapper>

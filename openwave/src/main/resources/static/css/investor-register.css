@@ -1,0 +1,33 @@
+
+.register-container {
+    padding-top: 60px;
+}
+
+#investorRegisterForm {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+    color: var(--color-text);
+}
+
+.card select {
+    min-height: 48px;
+}
+
+#tagTree {
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    min-height: 200px;
+    background: #fbfdff;
+}
+
+.submit-btn {
+    align-self: flex-end;
+    margin-top: 10px;
+}

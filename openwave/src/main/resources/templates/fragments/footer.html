@@ -1,0 +1,70 @@
+<footer th:fragment="footer" id="site-footer">
+
+    <div class="footer-container">
+
+        <!-- 로고 + 소개 -->
+        <div class="footer-section" id="footer-brand">
+            <div class="footer-logo">
+                <span class="logo-text">OpenWave</span>
+            </div>
+            <p class="footer-desc">
+                스타트업과 투자사를 연결하는 대한민국 No.1<br>
+                투자 매칭 플랫폼
+            </p>
+
+            <!-- SNS 아이콘 자리 (이미지 나중에 추가) -->
+            <div class="footer-sns">
+                <a href="#" class="sns-link">Facebook</a>
+                <a href="#" class="sns-link">Instagram</a>
+                <a href="#" class="sns-link">YouTube</a>
+            </div>
+        </div>
+
+        <!-- 서비스 -->
+        <div class="footer-section" id="footer-service">
+            <h3 class="footer-title">서비스</h3>
+            <ul>
+                <li><a th:href="@{/startup/register}">스타트업 등록</a></li>
+                <li><a th:href="@{/investor/list}">투자사 찾기</a></li>
+                <li><a th:href="@{/investment/status}">투자 현황</a></li>
+                <li><a th:href="@{/success}">성공 사례</a></li>
+            </ul>
+        </div>
+
+        <!-- 회사 정보 -->
+        <div class="footer-section" id="footer-company">
+            <h3 class="footer-title">회사</h3>
+            <ul>
+                <li><a th:href="@{/company/about}">회사 소개</a></li>
+                <li><a th:href="@{/team}">팀</a></li>
+                <li><a th:href="@{/recruit}">채용</a></li>
+                <li><a th:href="@{/contact}">문의하기</a></li>
+            </ul>
+        </div>
+
+        <!-- 문의 -->
+        <div class="footer-section" id="footer-contact">
+            <h3 class="footer-title">문의</h3>
+            <ul>
+                <li>📧 contact@openwave.com</li>
+                <li>📍 서울시 강남구 테헤란로 123</li>
+                <li>☎ 02-1234-5678</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- 하단 정책 -->
+    <div class="footer-bottom">
+        <span>© 2025 OpenWave. All rights reserved.</span>
+
+        <div class="footer-links">
+            <a th:href="@{/policy/privacy}">개인정보처리방침</a>
+            <span>|</span>
+            <a th:href="@{/policy/terms}">이용약관</a>
+            <span>|</span>
+            <a th:href="@{/policy/cookies}">쿠키정책</a>
+        </div>
+    </div>
+
+</footer>

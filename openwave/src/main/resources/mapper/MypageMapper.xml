@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.openwave.mapper.MypageMapper">
+
+	<!-- 회사 ID조회 -->
+	<select id="findCompanyIdByMemberId" resultType="long">
+	    SELECT company_id
+	    FROM company
+	    WHERE member_id = #{memberId}
+	    LIMIT 1
+	</select>
+	
+	<!-- 회원 정보 -->
+	<select id="getMemberInfo" resultType="com.openwave.dto.mypage.MemberInfoDTO">
+	    SELECT
+	        member_id,
+	        username,
+	        name,
+	        email,
+	        phone,
+	        role,
+	        DATE_FORMAT(created_at, '%Y-%m-%d') AS createdAt
+	    FROM member
+	    WHERE member_id = #{memberId}
+	</select>
+	
+	<!-- 회사 정보 -->
+	<select id="getCompanyInfo" resultType="com.openwave.dto.mypage.CompanyInfoDTO">
+	    SELECT
+	        company_id,
+	        company_name,
+	        homepage,
+	        short_intro,
+	        company_type,
+	        region,
+	        business_number,
+	        DATE_FORMAT(established_at, '%Y-%m-%d') AS establishedAt
+	    FROM company
+	    WHERE company_id = #{companyId}
+	</select>
+	
+	<!-- 제안 요약(최근 5개) -->
+	<select id="getProposalSummary" resultType="com.openwave.dto.mypage.ProposalSummaryDTO">
+	    SELECT
+	        p.proposal_id,
+	        p.title,
+	        sc.company_name AS senderCompanyName,
+	        rc.company_name AS receiverCompanyName,
+	        DATE_FORMAT(p.created_at, '%Y-%m-%d') AS createdAt,
+	        LEFT(p.content, 100) AS contentPreview
+	    FROM proposal p
+	    JOIN company sc ON sc.company_id = p.sender_company_id
+	    JOIN company rc ON rc.company_id = p.receiver_company_id
+	    WHERE p.sender_company_id = #{myCompanyId}
+	       OR p.receiver_company_id = #{myCompanyId}
+	    ORDER BY p.created_at DESC
+	    LIMIT 5
+	</select>
+
+	<!-- 투자 요청 요약(최근 5개) -->
+	<select id="getInvestmentRequestSummary" resultType="com.openwave.dto.mypage.InvestmentRequestSummaryDTO">
+	    SELECT
+	        r.request_id,
+	        r.title,
+	        sc.company_name AS senderCompanyName,
+	        rc.company_name AS receiverCompanyName,
+	        r.state,
+	        r.round,
+	        r.amount,
+	        DATE_FORMAT(r.created_at, '%Y-%m-%d') AS createdAt,
+	        LEFT(r.content, 100) AS contentPreview
+	    FROM investment_request r
+	    JOIN company sc ON sc.company_id = r.sender_company_id
+	    JOIN company rc ON rc.company_id = r.receiver_company_id
+	    WHERE r.sender_company_id = #{myCompanyId}
+	       OR r.receiver_company_id = #{myCompanyId}
+	    ORDER BY r.created_at DESC
+	    LIMIT 5
+	</select>
+	
+	<!-- 투자 내역 요약(최근 5개) -->
+	<select id="getInvestmentSummary" resultType="com.openwave.dto.mypage.InvestmentSummaryDTO">
+	    SELECT
+	        i.investment_id,
+	        r.title,
+	        sc.company_name AS startupCompanyName,
+	        ic.company_name AS investorCompanyName,
+	        i.final_amount,
+	        i.final_round,
+	        DATE_FORMAT(i.confirmed_at, '%Y-%m-%d') AS confirmedAt
+	    FROM investment i
+	    JOIN investment_request r ON r.request_id = i.request_id
+	    JOIN company sc ON sc.company_id = i.startup_company_id
+	    JOIN company ic ON ic.company_id = i.investor_company_id
+	    WHERE i.startup_company_id = #{myCompanyId}
+	       OR i.investor_company_id = #{myCompanyId}
+	    ORDER BY i.confirmed_at DESC
+	    LIMIT 5
+	</select>
+	
+	
+
+</mapper>

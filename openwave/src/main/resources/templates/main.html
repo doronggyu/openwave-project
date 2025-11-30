@@ -1,24 +1,29 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+﻿<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<!-- 공통 head -->
+<div th:replace="fragments/head :: head"></div>
+
 <head>
-  <meta charset="UTF-8" />
-  <title>OpenWave</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 40px; }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    h1 { margin-bottom: .2rem; }
-    p { color: #555; }
-  </style>
+    <meta charset="UTF-8">
+    <title>OpenWave - 메인</title>
+
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <script defer th:src="@{/js/main.js}"></script>
 </head>
+
 <body>
-  <div class="wrap">
-    <h1>OpenWave</h1>
-    <p>스프링/타임리프 기본 페이지가 정상 출력되었습니다.</p>
-  </div>
-  
-  <div>
-  	<a href="/signup" class="btn">회원가입</a>
-  </div>
+
+    <!-- 헤더 -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="main-content">
+        <h1>메인페이지</h1>
+    </main>
+
+    <!-- 푸터 -->
+    <div th:replace="fragments/footer :: footer"></div>
+
 </body>
 </html>

@@ -1,0 +1,41 @@
+
+.signup-page {
+    min-height: 80vh;
+    padding: 80px 24px;
+    display: grid;
+    place-items: center;
+}
+
+.signup-form {
+    width: min(520px, 100%);
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.signup-title {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-check {
+    white-space: nowrap;
+    padding: 0 16px;
+    background: var(--color-secondary);
+    color: #fff;
+    border-radius: var(--radius-sm);
+}
+
+#group-submit button {
+    width: 100%;
+    padding: 13px;
+}

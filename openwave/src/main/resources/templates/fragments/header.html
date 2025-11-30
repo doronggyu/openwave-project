@@ -1,0 +1,49 @@
+<header th:fragment="header" id="site-header">
+
+    <nav class="nav-container">
+
+        <!-- 왼쪽 로고 -->
+        <div class="nav-left">
+            <a th:href="@{/openwave}"><span class="logo-text">OpenWave</span></a>
+        </div>
+
+        <!-- 중앙 메뉴 -->
+        <ul class="nav-menu">
+            <li><a th:href="@{/openwave/company/list?type=STARTUP}">스타트업 찾기</a></li>
+            <li><a th:href="@{/openwave/company/list?type=INVESTOR}">투자사 찾기</a></li>
+            <li><a th:href="@{/service}">서비스</a></li>
+            <li><a th:href="@{/startup}">스타트업</a></li>
+            <li><a th:href="@{/investor}">투자사</a></li>
+        </ul>
+
+        <!-- 오른쪽 메뉴 -->
+        <div class="nav-right">
+
+            <!-- ▼ 비로그인 상태 -->
+            <a th:if="${session.loginUser == null}"
+               th:href="@{/openwave/member/login}"
+               class="btn-login">로그인</a>
+
+            <a th:if="${session.loginUser == null}"
+               th:href="@{/openwave/member/signup}"
+               class="btn-primary">회원가입</a>
+
+            <!-- ▼ 로그인 상태 -->
+            <a th:if="${session.loginUser != null}"
+               th:href="@{/openwave/mypage}"
+               class="btn-mypage">마이페이지</a>
+
+            <a th:if="${session.loginUser != null}"
+               id="btn-logout"
+               class="btn-logout">로그아웃</a>
+
+            <!-- ▼ 관리자 -->
+            <a th:if="${session.loginUser != null and (session.loginUser.role == 'ADMIN' or session.loginUser.role == 'MASTER')}"
+               th:href="@{/openwave/admin}"
+               class="btn-admin">관리자</a>
+
+        </div>
+
+    </nav>
+
+</header>

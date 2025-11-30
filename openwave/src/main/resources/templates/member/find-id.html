@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<!-- 공통 head -->
+<div th:replace="fragments/head :: head"></div>
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 아이디찾기</title>
+
+    <link rel="stylesheet" th:href="@{/css/find-id.css}">
+    <script defer th:src="@{/js/find-id.js}"></script>
+</head>
+
+<body>
+
+    <!-- 헤더 -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="main-content">
+        <h1>아이디찾기 페이지</h1>
+    </main>
+
+    <!-- 푸터 -->
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

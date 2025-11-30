@@ -1,0 +1,14 @@
+#main-content {
+    min-height: 70vh;
+    padding: 120px 24px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(27, 118, 209, 0.1), rgba(18, 194, 207, 0.12));
+}
+
+#main-content h1 {
+    font-size: clamp(2.4rem, 4vw, 3rem);
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}

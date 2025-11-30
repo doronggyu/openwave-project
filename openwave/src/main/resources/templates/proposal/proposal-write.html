@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<!-- 공통 head -->
+<div th:replace="fragments/head :: head"></div>
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 제안 작성</title>
+
+    <link rel="stylesheet" th:href="@{/css/proposal-write.css}">
+    <script defer th:src="@{/js/proposal-write.js}"></script>
+</head>
+
+<body>
+
+    <!-- 헤더 -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <main id="main-content" class="proposal-write-page">
+
+        <h1 class="page-title">제안 작성</h1>
+
+        <!-- 🔹 내 회사 -->
+        <section id="sender-section" class="info-section">
+            <h2 class="section-title">내 회사</h2>
+            <p id="sender-company-name" class="company-name"></p>
+        </section>
+
+        <!-- 🔹 받는 회사 -->
+        <section id="receiver-section" class="info-section">
+            <h2 class="section-title">대상 회사</h2>
+            <p id="receiver-company-name" class="company-name"></p>
+        </section>
+
+        <!-- 🔹 제안 작성 폼 -->
+        <section id="proposal-form-section" class="form-section">
+
+            <form id="proposal-form">
+
+                <!-- 제목 -->
+                <div class="form-group">
+                    <label for="proposal-title">제목</label>
+                    <input type="text" id="proposal-title" class="form-input" maxlength="200">
+                </div>
+
+                <!-- 내용 -->
+                <div class="form-group">
+                    <label for="proposal-content">내용</label>
+                    <textarea id="proposal-content" class="form-textarea"></textarea>
+                </div>
+
+                <!-- ⭐ 파일 업로드 -->
+                <div class="form-group">
+                    <label>첨부 파일</label>
+                    <input type="file" id="proposal-files" class="form-file-input">
+                </div>
+
+                <!-- 숨겨진 값 -->
+                <input type="hidden" id="sender-company-id">
+                <input type="hidden" id="receiver-company-id">
+
+                <div class="form-actions">
+                    <button type="button" id="submit-proposal-btn" class="btn btn-primary">
+                        제안 보내기
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- 푸터 -->
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

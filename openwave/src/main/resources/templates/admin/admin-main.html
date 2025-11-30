@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<!-- 공통 head -->
+<div th:replace="fragments/head :: head"></div>
+
+<head>
+    <meta charset="UTF-8">
+    <title>OpenWave - 관리자페이지</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin-main.css}">
+    <script defer th:src="@{/js/admin-main.js}"></script>
+</head>
+
+<body>
+
+    <!-- 헤더 -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <!-- 메인 콘텐츠 -->
+    <main id="main-content">
+        <h1>관리자페이지</h1>
+    </main>
+
+    <!-- 푸터 -->
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

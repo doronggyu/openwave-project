@@ -1,0 +1,49 @@
+
+.register-container {
+    padding-top: 60px;
+}
+
+#startupRegisterForm {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.card h2 {
+    margin-bottom: 14px;
+}
+
+select[multiple] {
+    min-height: 150px;
+}
+
+#serviceList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.service-item {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    background: #f9fbff;
+    align-items: center;
+}
+
+.service-item button {
+    width: max-content;
+}
+
+#btnAddService {
+    width: 100%;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.submit-btn {
+    align-self: flex-end;
+}

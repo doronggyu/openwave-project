@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.openwave.mapper.MemberMapper">
+
+    <!-- 1) 아이디 중복 체크 -->
+    <select id="existsByUsername" parameterType="string" resultType="int">
+        SELECT COUNT(*) 
+        FROM member
+        WHERE username = #{username}
+    </select>
+    
+    <insert id="insertMember">
+	    INSERT INTO member (
+		    username,
+		    password_hash,
+		    name,
+		    email,
+		    phone,
+		    birth
+		) VALUES (
+		    #{username},
+		    #{passwordHash},
+		    #{name},
+		    #{email},
+		    #{phone},
+		    #{birth}
+		);
+	</insert>
+	
+	<select id="findByUsername" parameterType="string" resultType="com.openwave.vo.MemberVO">
+        SELECT
+            member_id      AS memberId,
+            username,
+            password_hash  AS passwordHash,
+            name,
+            email,
+            phone,
+            role
+        FROM MEMBER
+        WHERE username = #{username}
+    </select>
+</mapper>
